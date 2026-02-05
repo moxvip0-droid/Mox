@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد المجيدي - ملفات PUBG المميزة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* تأثير جسيمات متحركة في الخلفية */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background-color: rgba(0, 255, 0, 0.2);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-1000px) translateX(1000px); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* الهيدر */
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #FFD700;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo i {
+            color: #FFD700;
+            font-size: 2.5rem;
+        }
+        
+        .logo h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #FFD700, #32CD32);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-top: 10px;
+        }
+        
+        /* تصميم سطح المكتب مع الملفات */
+        .desktop {
+            background: rgba(20, 25, 30, 0.85);
+            border-radius: 15px;
+            padding: 25px;
+            min-height: 500px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .desktop-title {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .desktop-title i {
+            font-size: 1.8rem;
+        }
+        
+        /* تصميم الملفات */
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .file {
+            background: rgba(30, 35, 40, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .file:hover {
+            transform: translateY(-10px);
+            border-color: #FFD700;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .file-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+        
+        .file-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .file-desc {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 15px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        /* زر التفعيل داخل الملف */
+        .toggle-btn {
+            background: linear-gradient(to right, #32CD32, #228B22);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .toggle-btn:hover {
+            background: linear-gradient(to right, #228B22, #32CD32);
+            transform: scale(1.05);
+        }
+        
+        .toggle-btn.active {
+            background: linear-gradient(to right, #FF4500, #FF6347);
+        }
+        
+        .toggle-btn.active:hover {
+            background: linear-gradient(to right, #FF6347, #FF4500);
+        }
+        
+        /* زر الواتساب الثابت */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(to bottom, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.7);
+        }
+        
+        .whatsapp-float i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* قسم التواصل */
+        .contact-section {
+            background: rgba(30, 35, 40, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .contact-title {
+            font-size: 1.8rem;
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+        
+        .phone-number {
+            font-size: 2.5rem;
+            color: #32CD32;
+            font-weight: bold;
+            direction: ltr;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(50, 205, 50, 0.5);
+            letter-spacing: 3px;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.5);
+        }
+        
+        /* الفوتر */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #aaa;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            font-size: 0.9rem;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .files-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .phone-number {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+            
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                left: 20px;
+            }
+            
+            .whatsapp-float i {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .files-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo h1 {
+                font-size: 1.6rem;
+            }
+            
+            .phone-number {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+        }
+        
+        /* تأثيرات خاصة للملفات */
+        .file.active {
+            border-color: #32CD32;
+            box-shadow: 0 0 20px rgba(50, 205, 50, 0.5);
+        }
+        
+        .file::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #FFD700, #32CD32);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .file:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثير الجسيمات المتحركة -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- زر الواتساب الثابت -->
+    <div class="whatsapp-float" id="whatsappFloat">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+    
+    <div class="container">
+        <!-- الهيدر -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <h1>محمد المجيدي - ملفات PUBG</h1>
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <p class="tagline">أقوى ملفات تحسين الأداء للعبة PUBG - تفعيل فوري بعد الشراء</p>
+        </header>
+        
+        <!-- سطح المكتب مع الملفات -->
+        <section class="desktop">
+            <div class="desktop-title">
+                <i class="fas fa-desktop"></i>
+                <span>سطح المكتب - ملفات PUBG المميزة</span>
+            </div>
+            
+            <div class="files-grid">
+                <!-- ملف 1 -->
+                <div class="file" id="file1">
+                    <div class="file-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <div class="file-name">ملف الهيدشوت + الفريمات</div>
+                    <div class="file-desc">تحسين دقة التصويب + رفع معدل الإطارات لتصويب أكثر دقة وسلاسة</div>
+                    <button class="toggle-btn" data-file="1">تفعيل الملف</button>
+                </div>
+                
+                <!-- ملف 2 -->
+                <div class="file" id="file2">
+                    <div class="file-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="file-name">ملف التصويب التلقائي</div>
+                    <div class="file-desc">تصويب تلقائي دقيق على أهدافك مع تتبع حركة الخصم</div>
+                    <button class="toggle-btn" data-file="2">تفعيل الملف</button>
+                </div>
+                
+                <!-- ملف 3 -->
+                <div class="file" id="file3">
+                    <div class="file-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="file-name">ملف رفع الجودة</div>
+                    <div class="file-desc">تحسين جودة الرسومات والإضاءة والرسميات مع الحفاظ على الأداء</div>
+                    <button class="toggle-btn" data-file="3">تفعيل الملف</button>
+                </div>
+                
+                <!-- ملف 4 -->
+                <div class="file" id="file4">
+                    <div class="file-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="file-name">ملف 120 فريم</div>
+                    <div class="file-desc">رفع معدل الإطارات إلى 120 فريم/ثانية لتجربة سلسة وخالية من التقطيع</div>
+                    <button class="toggle-btn" data-file="4">تفعيل الملف</button>
+                </div>
+            </div>
+            
+            <!-- قسم التواصل -->
+            <div class="contact-section">
+                <h2 class="contact-title">للتواصل وطلب الملفات</h2>
+                <p>تواصل معنا عبر الواتساب للحصول على الملفات وتفعيلها فوراً</p>
+                <div class="phone-number">714 395 055</div>
+                <a href="https://wa.me/966714395055" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    تواصل عبر الواتساب الآن
+                </a>
+            </div>
+        </section>
+        
+        <!-- الفوتر -->
+        <footer>
+            <p>جميع الحقوق محفوظة &copy; محمد المجيدي 2023 - ملفات PUBG المميزة</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: #888;">للاستخدام الشخصي فقط - يمنع استخدام الملفات في المنافسات الرسمية</p>
+        </footer>
+    </div>
+
+    <script>
+        // إنشاء جسيمات متحركة في الخلفية
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // حجم عشوائي
+                const size = Math.random() * 20 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // موقع عشوائي
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // تأخير عشوائي للحركة
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // تفعيل/إيقاف الملفات
+        function setupFileToggles() {
+            const toggleButtons = document.querySelectorAll('.toggle-btn');
+            
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const fileId = this.getAttribute('data-file');
+                    const fileElement = document.getElementById(`file${fileId}`);
+                    
+                    if (this.classList.contains('active')) {
+                        // إيقاف الملف
+                        this.classList.remove('active');
+                        this.textContent = 'تفعيل الملف';
+                        fileElement.classList.remove('active');
+                        
+                        // تغيير لون الأيقونة
+                        const icon = fileElement.querySelector('.file-icon i');
+                        icon.style.color = '#FFD700';
+                    } else {
+                        // تفعيل الملف
+                        this.classList.add('active');
+                        this.textContent = 'إيقاف الملف';
+                        fileElement.classList.add('active');
+                        
+                        // تغيير لون الأيقونة
+                        const icon = fileElement.querySelector('.file-icon i');
+                        icon.style.color = '#32CD32';
+                    }
+                });
+            });
+        }
+        
+        // زر الواتساب العائم
+        document.getElementById('whatsappFloat').addEventListener('click', function() {
+            window.open('https://wa.me/966714395055', '_blank');
+        });
+        
+        // تأثيرات عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setupFileToggles();
+            
+            // تأثير ظهور الملفات تدريجياً
+            const files = document.querySelectorAll('.file');
+            files.forEach((file, index) => {
+                setTimeout(() => {
+                    file.style.opacity = '1';
+                    file.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
+    </script>
+</body>
+</html>
